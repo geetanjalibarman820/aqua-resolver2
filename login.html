@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Aqua Resolver</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="auth-body">
+  <main class="auth-wrapper">
+    <section class="card auth-card">
+      <div class="brand-header">
+        <div class="brand-badge">AR</div>
+        <div>
+          <h1>Aqua Resolver</h1>
+          <p class="subtitle">Campus Complaint Management Portal</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="form-stack">
+        <div class="form-group">
+          <label for="role">Role</label>
+          <select id="role" required>
+            <option value="Student">Student</option>
+            <option value="Admin">Admin</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Enter your name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required />
+        </div>
+
+        <div id="loginAlert" class="alert hidden"></div>
+
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+      </form>
+
+      <div class="demo-box">
+        <p class="demo-title">Demo Credentials</p>
+        <div class="demo-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="fillStudent">
+            Student: Aarav / student123
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="fillAdmin">
+            Admin: Admin / admin123
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const roleEl = document.getElementById("role");
+    const nameEl = document.getElementById("name");
+    const passEl = document.getElementById("password");
+    const alertEl = document.getElementById("loginAlert");
+
+    document.getElementById("fillStudent").addEventListener("click", () => {
+      roleEl.value = "Student";
+      nameEl.value = "Aarav";
+      passEl.value = "student123";
+    });
+
+    document.getElementById("fillAdmin").addEventListener("click", () => {
+      roleEl.value = "Admin";
+      nameEl.value = "Admin";
+      passEl.value = "admin123";
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      alertEl.className = "alert hidden";
+
+      try {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            role: roleEl.value,
+            name: nameEl.value.trim(),
+            password: passEl.value,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || "Sign in failed.");
+        }
+        window.location.href = data.redirect;
+      } catch (err) {
+        alertEl.textContent = err.message;
+        alertEl.className = "alert alert-error";
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — Aqua Resolver</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="brand-badge">AR</div>
+      <div>
+        <strong>Aqua Resolver</strong>
+        <span>Student Dashboard</span>
+      </div>
+    </div>
+    <div class="topbar-user">
+      <span class="user-chip">{{ user_name }} (Student)</span>
+      <button type="button" id="logoutBtn" class="btn btn-outline btn-sm">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Single Clean Complaint Submission Form -->
+    <section class="card">
+      <h2 class="section-title">Submit a Complaint</h2>
+      <p class="section-subtitle">Report campus facility or water issues quickly for prompt resolution.</p>
+
+      <form id="complaintForm" class="form-stack">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="title">Complaint Title</label>
+            <input type="text" id="title" placeholder="e.g., Water Leakage in Corridor" required />
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="">Select Category</option>
+              <option value="Plumbing">Plumbing</option>
+              <option value="Electrical">Electrical</option>
+              <option value="Cleaning">Cleaning</option>
+              <option value="Internet / Wi-Fi">Internet / Wi-Fi</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="location">Location</label>
+          <input
+            type="text"
+            id="location"
+            list="locationSuggestions"
+            placeholder="Select or type a campus location"
+            required
+          />
+          <datalist id="locationSuggestions">
+            <option value="Boys Hostel - Block A"></option>
+            <option value="Boys Hostel - Block B"></option>
+            <option value="Girls Hostel - Block A"></option>
+            <option value="Library"></option>
+            <option value="Cafeteria"></option>
+            <option value="Main Building"></option>
+          </datalist>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" rows="3" placeholder="Provide clear details about the issue..." required></textarea>
+        </div>
+
+        <div id="formMessage" class="alert hidden"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Submit Complaint</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- My Complaints List -->
+    <section class="card">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">My Complaints</h2>
+          <p class="section-subtitle">Track the status of your submitted complaints.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Location</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="myComplaintsBody">
+            <tr>
+              <td colspan="4" class="empty-cell">Loading complaints...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/js/student.js"></script>
+</body>
+</html>
